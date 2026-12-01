@@ -14,13 +14,17 @@
   .shell{width:min(1120px,calc(100% - 72px));margin-inline:auto}
   .top{border-bottom:1px solid #ffffff12}
   .top-inner{min-height:73px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .top-actions,.entry-count,.upload{display:flex;align-items:center}
+  .top-actions,.upload{display:flex;align-items:center}
   .brand{min-width:0;flex:1;color:#fff;font-size:clamp(17px,2.45vw,25px);font-weight:850;line-height:1.14;letter-spacing:-.045em}
   .brand .red{color:var(--accent)}
   .brand .phrase{display:inline-block;white-space:nowrap}
   .top-actions{gap:12px;flex-shrink:0}
-  .entry-count{gap:7px;color:var(--muted);font-size:12px;white-space:nowrap}
-  .entry-count strong{color:var(--text);font:700 13px var(--mono);font-variant-numeric:tabular-nums}
+  .entry-info{position:relative;display:grid;place-items:center;width:32px;height:32px;color:var(--muted);cursor:help}
+  .info-glyph{font-family:"Segoe UI Symbol","Apple Symbols",system-ui,sans-serif;font-size:20px;line-height:1}
+  .entry-tip{position:absolute;z-index:5;top:calc(100% + 6px);right:-4px;width:max-content;padding:6px 9px;border:1px solid #544047;border-radius:7px;background:#25191d;color:var(--text);box-shadow:0 6px 16px #0007;font-size:12px;line-height:1.35;white-space:nowrap;visibility:hidden;opacity:0;pointer-events:none}
+  .entry-tip::before{content:"";position:absolute;top:-4px;right:16px;width:6px;height:6px;transform:rotate(45deg);border-top:1px solid #544047;border-left:1px solid #544047;background:#25191d}
+  .entry-tip strong{font:700 12px var(--mono);font-variant-numeric:tabular-nums}
+  @media(any-hover:hover){.entry-info:hover{color:var(--text)}.entry-info:hover .entry-tip{visibility:visible;opacity:1}}
   .upload{justify-content:center;gap:8px;min-height:38px;padding:0 13px;border-radius:9px;border:1px solid #45373a;background:#181415;color:var(--text);font-size:12px;font-weight:750;white-space:nowrap;transition:background .15s,border-color .15s}
   .upload:hover:not(:disabled){background:#291c20;border-color:#70565b}.upload:disabled{opacity:.46}
   main{width:min(690px,calc(100% - 48px));margin:auto;display:flex;flex-direction:column;align-items:center;padding:48px 0 45px}
@@ -79,8 +83,8 @@
   .editor-actions button{min-height:41px;padding:0 17px;border-radius:8px;font-size:14px;font-weight:800}
   .cancel{background:#292124;color:#f3e8ea;border:1px solid #574449}
   .save{background:var(--accent);color:var(--ink);border:1px solid #ff7c85}.save:hover{background:#ff7983}
-  @media(max-width:600px){.shell{width:calc(100% - 32px)}.top-inner{min-height:65px;padding-block:9px;gap:10px}.top-actions{gap:8px}.brand{font-size:18px}.entry-count svg{display:none}.upload{min-height:35px;padding-inline:9px;gap:5px}main{width:calc(100% - 32px);padding:40px 0}.intro{margin-bottom:27px}.eyebrow{margin-bottom:10px}h1{font-size:clamp(25px,8.3vw,45px)}.controls{margin-top:26px}.viewport{border-radius:9px}.selection::before{left:9px}.selection::after{right:9px}.reel-cell{left:19px;right:19px}.editor{padding:18px}}
-  @media(max-width:400px){.top-actions{flex-direction:column-reverse;align-items:flex-end;gap:4px}.brand{font-size:17px}.entry-count{font-size:10px}.entry-count strong{font-size:11px}.upload{font-size:11px}.upload svg{width:12px;height:12px}}
+  @media(max-width:600px){.shell{width:calc(100% - 32px)}.top-inner{min-height:65px;padding-block:9px;gap:10px}.top-actions{gap:8px}.brand{font-size:18px}.upload{min-height:35px;padding-inline:9px;gap:5px}main{width:calc(100% - 32px);padding:40px 0}.intro{margin-bottom:27px}.eyebrow{margin-bottom:10px}h1{font-size:clamp(25px,8.3vw,45px)}.controls{margin-top:26px}.viewport{border-radius:9px}.selection::before{left:9px}.selection::after{right:9px}.reel-cell{left:19px;right:19px}.editor{padding:18px}}
+  @media(max-width:400px){.top-actions{flex-direction:column-reverse;align-items:flex-end;gap:4px}.brand{font-size:17px}.entry-info{height:22px}.info-glyph{font-size:17px}.upload{font-size:11px}.upload svg{width:12px;height:12px}}
   @media(max-width:355px){main,.shell{width:calc(100% - 24px)}.brand{font-size:16px}}
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -183,14 +187,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
   <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 15V4m-4 4 4-4 4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="icon-people" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m16 0v-2a4 4 0 0 0-3-3.87M17 3.13a4 4 0 0 1 0 7.75" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/><circle cx="10" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.65"/></symbol>
   <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 </defs></svg>
 <header class="top">
   <div class="shell top-inner">
     <div class="brand"><span class="phrase"><span class="red">Pan</span>tastic 2026!</span> <span class="phrase">We Made <span class="red">IT</span>!</span></div>
     <div class="top-actions">
-      <div class="entry-count"><svg width="15" height="15" aria-hidden="true"><use href="#icon-people"/></svg><span>후보자 <strong id="count">0</strong>명</span></div>
+      <div class="entry-info" id="entry-info" role="img" aria-label="후보자 0명"><span class="info-glyph" aria-hidden="true">ⓘ</span><span class="entry-tip" aria-hidden="true">후보자 <strong id="count">0</strong>명</span></div>
       <button type="button" id="upload" class="upload" aria-haspopup="dialog"><svg width="15" height="15" aria-hidden="true"><use href="#icon-upload"/></svg>후보자 명단 등록</button>
     </div>
   </div>
@@ -537,7 +540,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     candidates = entries;
     reel = [];
     selected = winner = null;
-    $('count').textContent = number.format(entries.length);
+    const countText = number.format(entries.length);
+    $('count').textContent = countText;
+    $('entry-info').setAttribute('aria-label', `후보자 ${countText}명`);
     sizes.clear();
     paint(0, 0, true);
     if (entries.length) setState('ready', `${entries.length}명이 등록되었습니다. 돌리기를 눌러 추첨하세요.`);
